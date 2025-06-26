@@ -18,8 +18,10 @@ pub(crate) fn parse_query(payload: Json<SearchRequest>, q_type: SearchTarget) ->
     };
 
     let q_str = payload.query_str.clone();
+    let page = payload.page.unwrap_or(0);
 
     let query = QueryParser::new(q_str, q_type, settings)
+        .with_page(page)
         .parse()
         .ok_or(RestError::BadRequest)?;
 
