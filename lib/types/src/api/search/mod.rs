@@ -18,4 +18,7 @@ pub struct SearchRequest {
 
     #[serde(default)]
     pub no_english: bool,
+
+    #[serde(default)]
+    pub page: Option<u32>,
 }
